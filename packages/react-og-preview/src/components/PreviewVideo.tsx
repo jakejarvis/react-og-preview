@@ -1,4 +1,5 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useState } from "react";
+
 import { PlayIcon } from "@/components/PlayIcon";
 import { PreviewImage } from "@/components/PreviewImage";
 import type {
@@ -32,9 +33,7 @@ function DefaultVideo({
   onError,
 }: VideoComponentProps) {
   return (
-    <Suspense
-      fallback={<div className={styles.loading}>Loading player...</div>}
-    >
+    <Suspense fallback={<div className={styles.loading}>Loading player...</div>}>
       <ReactPlayer
         src={src}
         controls={controls}
@@ -59,18 +58,14 @@ export function PreviewVideo({
   VideoComponent = DefaultVideo,
   inline = true,
 }: PreviewVideoProps) {
-  const [hasError, setHasError] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
-
   const videoUrl = typeof video === "string" ? video : video.url;
   const posterUrl = typeof poster === "string" ? poster : poster?.url;
 
-  // Reset error and playing state when the URL changes
-  // biome-ignore lint/correctness/useExhaustiveDependencies: intentionally reset on videoUrl change
-  useEffect(() => {
-    setHasError(false);
-    setIsPlaying(false);
-  }, [videoUrl]);
+  // Track which URL failed or is playing, so a new URL starts fresh
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
+  const [playingUrl, setPlayingUrl] = useState<string | null>(null);
+  const hasError = failedUrl === videoUrl;
+  const isPlaying = playingUrl === videoUrl;
 
   if (hasError) {
     return (
@@ -114,7 +109,7 @@ export function PreviewVideo({
         <button
           type="button"
           className={styles.overlay}
-          onClick={() => setIsPlaying(true)}
+          onClick={() => setPlayingUrl(videoUrl)}
           aria-label="Play video"
         >
           <PlayIcon className={styles.playIcon} />
@@ -135,7 +130,7 @@ export function PreviewVideo({
         autoPlay={isPlaying}
         muted={false}
         playsInline
-        onError={() => setHasError(true)}
+        onError={() => setFailedUrl(videoUrl)}
       />
     </div>
   );

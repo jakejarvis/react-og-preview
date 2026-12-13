@@ -65,17 +65,11 @@ export function TwitterCard({
     return (
       <div className={`${styles.card} ${className ?? ""}`}>
         <div className={styles.compactLayout}>
-          <div className={styles.compactImageContainer}>
-            {renderMedia(240, 240)}
-          </div>
+          <div className={styles.compactImageContainer}>{renderMedia(240, 240)}</div>
           <div className={styles.compactContent}>
             <div className={styles.hostname}>{hostname}</div>
-            <div className={`${styles.title} ${styles.titleCompact}`}>
-              {title || hostname}
-            </div>
-            {description && (
-              <div className={styles.description}>{description}</div>
-            )}
+            <div className={`${styles.title} ${styles.titleCompact}`}>{title || hostname}</div>
+            {description && <div className={styles.description}>{description}</div>}
           </div>
         </div>
       </div>
@@ -89,9 +83,7 @@ export function TwitterCard({
       </div>
       <div className={styles.largeContent}>
         <div className={styles.hostname}>{hostname}</div>
-        <div className={`${styles.title} ${styles.titleLarge}`}>
-          {title || hostname}
-        </div>
+        <div className={`${styles.title} ${styles.titleLarge}`}>{title || hostname}</div>
         {description && <div className={styles.description}>{description}</div>}
       </div>
     </div>

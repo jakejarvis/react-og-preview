@@ -67,19 +67,13 @@ export function MastodonCard({
       <div className={`${styles.card} ${styles.expanded} ${className ?? ""}`}>
         {hasMedia && (
           <div className={styles.expandedImageContainer}>
-            <div className={styles.expandedImageWrapper}>
-              {renderMedia(1200, 630)}
-            </div>
+            <div className={styles.expandedImageWrapper}>{renderMedia(1200, 630)}</div>
           </div>
         )}
         <div className={styles.content}>
           <div className={styles.hostname}>{hostname}</div>
-          <div className={`${styles.title} ${styles.titleExpanded}`}>
-            {title || hostname}
-          </div>
-          {description && (
-            <div className={styles.description}>{description}</div>
-          )}
+          <div className={`${styles.title} ${styles.titleExpanded}`}>{title || hostname}</div>
+          {description && <div className={styles.description}>{description}</div>}
         </div>
       </div>
     );
@@ -88,16 +82,10 @@ export function MastodonCard({
   // Compact variant (default)
   return (
     <div className={`${styles.card} ${styles.compact} ${className ?? ""}`}>
-      {hasMedia && (
-        <div className={styles.compactImageContainer}>
-          {renderMedia(120, 120)}
-        </div>
-      )}
+      {hasMedia && <div className={styles.compactImageContainer}>{renderMedia(120, 120)}</div>}
       <div className={styles.content}>
         <div className={styles.hostname}>{hostname}</div>
-        <div className={`${styles.title} ${styles.titleCompact}`}>
-          {title || hostname}
-        </div>
+        <div className={`${styles.title} ${styles.titleCompact}`}>{title || hostname}</div>
         {description && <div className={styles.description}>{description}</div>}
       </div>
     </div>

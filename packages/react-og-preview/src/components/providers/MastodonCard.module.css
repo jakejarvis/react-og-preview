@@ -9,8 +9,8 @@
   background-color: white;
   color: #181821;
   font-family:
-    Roboto, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Oxygen,
-    Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+    Roboto, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Oxygen, Ubuntu, Cantarell,
+    "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
   font-size: 14px;
 }
 
@@ -24,6 +24,12 @@
 .compact {
   display: flex;
   align-items: center;
+}
+
+/* The one-line, ellipsized text must not set the card's minimum width,
+   or the card would widen any grid or flex column it sits in. */
+.compact .content {
+  contain: inline-size;
 }
 
 .compactImageContainer {

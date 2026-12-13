@@ -1,35 +1,43 @@
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
-import { cva, type VariantProps } from "class-variance-authority";
 
-import { cn } from "@/lib/utils";
+import { cva, type VariantProps } from "@/lib/utils";
 
-const badgeVariants = cva(
-  "group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-full border border-transparent px-2 py-0.5 font-medium text-[0.625rem] transition-all focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-2.5!",
-  {
-    variants: {
-      variant: {
-        default: "bg-primary text-primary-foreground [a]:hover:bg-primary/80",
-        secondary:
-          "bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80",
-        destructive:
-          "bg-destructive/10 text-destructive focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:focus-visible:ring-destructive/40 [a]:hover:bg-destructive/20",
-        outline:
-          "border-border bg-input/20 text-foreground dark:bg-input/30 [a]:hover:bg-muted [a]:hover:text-muted-foreground",
-        ghost:
-          "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
-        link: "text-primary underline-offset-4 hover:underline",
-      },
+const badgeVariants = cva({
+  base: "group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden border-[0.5px] font-medium whitespace-nowrap tabular-nums select-none focus-visible:outline-2 focus-visible:outline-offset-[2.5px] focus-visible:outline-ring [a,button]:hit-area [a,button]:relative [a,button]:overflow-visible [&>svg]:pointer-events-none [&>svg]:shrink-0",
+  variants: {
+    variant: {
+      default:
+        "border-line-strong bg-fill tintable text-fg transition-[--tint] duration-feedback ease-out [a,button:not(:disabled)]:hover:tint-hover",
+      muted:
+        "border-line bg-fill tintable text-fg-muted transition-[--tint] duration-feedback ease-out [a,button:not(:disabled)]:hover:tint-hover",
+      inverted:
+        "border-transparent bg-fg tintable text-surface transition-[--tint] duration-feedback ease-out [a,button:not(:disabled)]:hover:tint-primary-hover",
+      urgent:
+        "border-transparent bg-danger tintable text-danger-fg transition-[--tint] duration-feedback ease-out [a,button:not(:disabled)]:hover:tint-brand-hover",
+      destructive: "border-danger-line bg-danger-subtle font-normal text-danger-text",
+      success: "border-success-line bg-success-subtle font-normal text-success-text",
+      warning: "border-warning-line bg-warning-subtle font-normal text-warning-text",
+      info: "border-info-line bg-info-subtle font-normal text-info-text",
     },
-    defaultVariants: {
-      variant: "default",
+    size: {
+      sm: "h-3.5 min-w-3.5 gap-0.5 rounded-xs px-[3px] text-[10px] leading-none [&>svg:not([class*='size-'])]:size-2.5",
+      default:
+        "h-4 min-w-4 rounded-xs px-1 text-2xs leading-none [&>svg:not([class*='size-'])]:size-3",
+      lg: "h-5 min-w-5 rounded-sm px-1.5 text-xs leading-none [&>svg:not([class*='size-'])]:size-3.5",
+    },
+    shape: {
+      default: null,
+      pill: "rounded-full",
     },
   },
-);
+});
 
 function Badge({
   className,
   variant = "default",
+  size = "default",
+  shape = "default",
   render,
   ...props
 }: useRender.ComponentProps<"span"> & VariantProps<typeof badgeVariants>) {
@@ -37,7 +45,7 @@ function Badge({
     defaultTagName: "span",
     props: mergeProps<"span">(
       {
-        className: cn(badgeVariants({ className, variant })),
+        className: badgeVariants({ variant, size, shape, className }),
       },
       props,
     ),
@@ -45,8 +53,10 @@ function Badge({
     state: {
       slot: "badge",
       variant,
+      size,
+      shape,
     },
   });
 }
 
-export { Badge, badgeVariants };
+export { Badge };

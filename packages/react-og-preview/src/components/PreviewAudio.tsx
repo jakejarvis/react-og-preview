@@ -1,4 +1,5 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useState } from "react";
+
 import type { AudioComponentProps, AudioMetadata } from "@/types";
 
 import styles from "./PreviewAudio.module.css";
@@ -11,16 +12,9 @@ interface PreviewAudioProps {
   AudioComponent?: React.ComponentType<AudioComponentProps>;
 }
 
-function DefaultAudio({
-  src,
-  className,
-  controls = true,
-  onError,
-}: AudioComponentProps) {
+function DefaultAudio({ src, className, controls = true, onError }: AudioComponentProps) {
   return (
-    <Suspense
-      fallback={<div className={styles.loading}>Loading player...</div>}
-    >
+    <Suspense fallback={<div className={styles.loading}>Loading player...</div>}>
       <ReactPlayer
         src={src}
         controls={controls}
@@ -38,15 +32,11 @@ export function PreviewAudio({
   className,
   AudioComponent = DefaultAudio,
 }: PreviewAudioProps) {
-  const [hasError, setHasError] = useState(false);
-
   const audioUrl = typeof audio === "string" ? audio : audio.url;
 
-  // Reset error state when the URL changes
-  // biome-ignore lint/correctness/useExhaustiveDependencies: intentionally reset on audioUrl change
-  useEffect(() => {
-    setHasError(false);
-  }, [audioUrl]);
+  // Remember which URL failed, so a new URL gets a fresh attempt
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
+  const hasError = failedUrl === audioUrl;
 
   if (hasError) {
     return null;
@@ -58,7 +48,7 @@ export function PreviewAudio({
         src={audioUrl}
         className={styles.audio}
         controls
-        onError={() => setHasError(true)}
+        onError={() => setFailedUrl(audioUrl)}
       />
     </div>
   );

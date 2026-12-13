@@ -1,12 +1,7 @@
 import { PreviewImage } from "@/components/PreviewImage";
 import { PreviewVideo } from "@/components/PreviewVideo";
 import { getHostname } from "@/lib/utils";
-import type {
-  AudioMetadata,
-  ImageComponentProps,
-  ImageMetadata,
-  VideoMetadata,
-} from "@/types";
+import type { AudioMetadata, ImageComponentProps, ImageMetadata, VideoMetadata } from "@/types";
 
 import styles from "./LinkedInCard.module.css";
 

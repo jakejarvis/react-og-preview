@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+
 import { BrokenImageIcon } from "@/components/BrokenImageIcon";
 import type { ImageComponentProps, ImageMetadata } from "@/types";
 
@@ -32,14 +33,10 @@ export function PreviewImage({
   placeholderClassName,
   ImageComponent = DefaultImage,
 }: PreviewImageProps) {
-  const [hasError, setHasError] = useState(false);
   const { url, alt } = normalizeImage(src);
-
-  // Reset error state when the URL changes
-  // biome-ignore lint/correctness/useExhaustiveDependencies: intentionally reset on url change
-  useEffect(() => {
-    setHasError(false);
-  }, [url]);
+  // Remember which URL failed, so a new URL gets a fresh attempt
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
+  const hasError = url !== null && failedUrl === url;
 
   if (url && !hasError) {
     return (
@@ -51,7 +48,7 @@ export function PreviewImage({
         className={styles.image}
         draggable={false}
         loading="lazy"
-        onError={() => setHasError(true)}
+        onError={() => setFailedUrl(url)}
       />
     );
   }

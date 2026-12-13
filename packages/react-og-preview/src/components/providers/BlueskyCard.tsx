@@ -1,12 +1,7 @@
 import { PreviewImage } from "@/components/PreviewImage";
 import { PreviewVideo } from "@/components/PreviewVideo";
 import { getHostname } from "@/lib/utils";
-import type {
-  AudioMetadata,
-  ImageComponentProps,
-  ImageMetadata,
-  VideoMetadata,
-} from "@/types";
+import type { AudioMetadata, ImageComponentProps, ImageMetadata, VideoMetadata } from "@/types";
 
 import styles from "./BlueskyCard.module.css";
 
@@ -86,15 +81,11 @@ export function BlueskyCard({
           <div className={styles.imageWrapper}>{renderMedia()}</div>
         </div>
       )}
-      <div
-        className={`${styles.content} ${hasMedia ? styles.contentWithMedia : ""}`}
-      >
+      <div className={`${styles.content} ${hasMedia ? styles.contentWithMedia : ""}`}>
         <div className={styles.textWrapper}>
           <div className={styles.title}>{title || hostname}</div>
           {description && (
-            <div
-              className={`${styles.description} ${hasMedia ? styles.descriptionWithMedia : ""}`}
-            >
+            <div className={`${styles.description} ${hasMedia ? styles.descriptionWithMedia : ""}`}>
               {description}
             </div>
           )}
