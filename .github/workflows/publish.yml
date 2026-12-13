@@ -25,12 +25,13 @@ jobs:
           node-version: "24"
           cache: true
 
+      # Build first: apps/www type-checks against the package's dist/ output.
+      - name: Build package
+        run: vp run build
+
       - name: Check
         run: vp check
         working-directory: .
-
-      - name: Build package
-        run: vp run build
 
       # pnpm (not npm) publishes so `catalog:` specifiers are rewritten to real versions.
       # --no-git-checks: release events check out a detached tag, not a branch.
