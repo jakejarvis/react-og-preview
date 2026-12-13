@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vp dev",
-    "build": "vp build",
+    "build": "vp run react-og-preview#build && vp build",
     "start": "node .output/server/index.mjs"
   },
   "dependencies": {
