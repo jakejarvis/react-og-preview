@@ -26,6 +26,12 @@
   align-items: center;
 }
 
+/* The one-line, ellipsized text must not set the card's minimum width,
+   or the card would widen any grid or flex column it sits in. */
+.compact .content {
+  contain: inline-size;
+}
+
 .compactImageContainer {
   flex-shrink: 0;
   width: 120px;

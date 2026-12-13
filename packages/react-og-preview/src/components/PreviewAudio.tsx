@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useState } from "react";
 
 import type { AudioComponentProps, AudioMetadata } from "@/types";
 
@@ -32,15 +32,11 @@ export function PreviewAudio({
   className,
   AudioComponent = DefaultAudio,
 }: PreviewAudioProps) {
-  const [hasError, setHasError] = useState(false);
-
   const audioUrl = typeof audio === "string" ? audio : audio.url;
 
-  // Reset error state when the URL changes
-  // biome-ignore lint/correctness/useExhaustiveDependencies: intentionally reset on audioUrl change
-  useEffect(() => {
-    setHasError(false);
-  }, [audioUrl]);
+  // Remember which URL failed, so a new URL gets a fresh attempt
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
+  const hasError = failedUrl === audioUrl;
 
   if (hasError) {
     return null;
@@ -52,7 +48,7 @@ export function PreviewAudio({
         src={audioUrl}
         className={styles.audio}
         controls
-        onError={() => setHasError(true)}
+        onError={() => setFailedUrl(audioUrl)}
       />
     </div>
   );
