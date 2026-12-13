@@ -20,28 +20,20 @@ import {
   type ImageMetadata,
   type MastodonVariant,
   SocialPreview,
+  type SocialPreviewProps,
   type SocialPreviewProvider,
   type TwitterVariant,
   type VideoMetadata,
 } from "react-og-preview";
+
 import { CodeBlock } from "@/components/code-block";
 import { CodeBlockCommand } from "@/components/code-block-command";
 import { SocialIcons } from "@/components/social-icons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@/components/ui/input-group";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import {
   Select,
   SelectContent,
@@ -56,11 +48,26 @@ import { Textarea } from "@/components/ui/textarea";
 import { useDebouncedCallback } from "@/hooks/use-debounced-callback";
 import { fetchPreview } from "@/lib/fetch-preview";
 
-import { version } from "../../../../packages/react-og-preview/package.json" with {
-  type: "json",
-};
+import { version } from "../../../../packages/react-og-preview/package.json" with { type: "json" };
 
 import "react-og-preview/styles.css";
+
+// `provider` is a runtime value here, so TypeScript can't narrow
+// `SocialPreviewProps` to the member that matches it.
+function providerProps(
+  provider: SocialPreviewProvider,
+  variants: { twitter: TwitterVariant; mastodon: MastodonVariant },
+) {
+  return {
+    provider,
+    variant:
+      provider === "twitter"
+        ? variants.twitter
+        : provider === "mastodon"
+          ? variants.mastodon
+          : undefined,
+  } as SocialPreviewProps;
+}
 
 export const Route = createFileRoute("/")({
   component: HomePage,
@@ -115,8 +122,7 @@ function HomePage() {
   const { setTheme, resolvedTheme } = useTheme();
   const [provider, setProvider] = useState<SocialPreviewProvider>("twitter");
   const [twitterVariant, setTwitterVariant] = useState<TwitterVariant>("large");
-  const [mastodonVariant, setMastodonVariant] =
-    useState<MastodonVariant>("compact");
+  const [mastodonVariant, setMastodonVariant] = useState<MastodonVariant>("compact");
   const [url, setUrl] = useState("https://react.dev");
   const [title, setTitle] = useState("React");
   const [description, setDescription] = useState(
@@ -125,9 +131,7 @@ function HomePage() {
   const [image, setImage] = useState<ImageMetadata | string | null>(
     "https://react.dev/images/og-home.png",
   );
-  const [imageUrl, setImageUrl] = useState(
-    "https://react.dev/images/og-home.png",
-  );
+  const [imageUrl, setImageUrl] = useState("https://react.dev/images/og-home.png");
   const [video, setVideo] = useState<VideoMetadata | null>(null);
   const [audio, setAudio] = useState<AudioMetadata | null>(null);
   const [videoUrl, setVideoUrl] = useState("");
@@ -150,18 +154,14 @@ function HomePage() {
       setTitle(data.title);
       setDescription(data.description ?? "");
       setImage(data.image);
-      setImageUrl(
-        typeof data.image === "string" ? data.image : (data.image?.url ?? ""),
-      );
+      setImageUrl(typeof data.image === "string" ? data.image : (data.image?.url ?? ""));
       setVideo(data.video);
       setAudio(data.audio);
       setVideoUrl(data.video?.url ?? "");
       setAudioUrl(data.audio?.url ?? "");
       // Set Twitter variant based on the fetched twitter:card meta tag
       if (data.twitterCard) {
-        setTwitterVariant(
-          data.twitterCard === "summary_large_image" ? "large" : "compact",
-        );
+        setTwitterVariant(data.twitterCard === "summary_large_image" ? "large" : "compact");
       }
     } catch (_e) {
       setError("Failed to fetch preview. Check the URL and try again.");
@@ -234,10 +234,10 @@ function HomePage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Header */}
-      <header className="sticky top-0 z-50 border-border/50 border-b bg-background/80 backdrop-blur-lg backdrop-saturate-150 supports-[backdrop-filter]:bg-background/60">
+      <header className="sticky top-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-lg backdrop-saturate-150 supports-[backdrop-filter]:bg-background/60">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
           <div className="flex items-center gap-3">
-            <h1 className="font-semibold text-lg tracking-tight">
+            <h1 className="text-lg font-semibold tracking-tight">
               <a href="/" className="flex items-center gap-2">
                 <Share2Icon className="size-4 text-muted-foreground" />
                 react-og-preview
@@ -248,10 +248,7 @@ function HomePage() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Badge
-                variant="secondary"
-                className="translate-y-[-1px] font-mono text-xs"
-              >
+              <Badge variant="secondary" className="translate-y-[-1px] font-mono text-xs">
                 v{version}
               </Badge>
             </a>
@@ -260,17 +257,14 @@ function HomePage() {
             <Button
               variant="ghost"
               size="icon-lg"
+              nativeButton={false}
               render={
                 <a
                   href="https://www.npmjs.com/package/react-og-preview"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
                     <title>NPM</title>
                     <path d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019l-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z" />
                   </svg>
@@ -280,17 +274,14 @@ function HomePage() {
             <Button
               variant="ghost"
               size="icon-lg"
+              nativeButton={false}
               render={
                 <a
                   href="https://github.com/jakejarvis/react-og-preview"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 16 16"
-                    fill="currentColor"
-                  >
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor">
                     <title>GitHub</title>
                     <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8" />
                   </svg>
@@ -300,9 +291,7 @@ function HomePage() {
             <Button
               variant="ghost"
               size="icon-lg"
-              onClick={() =>
-                setTheme(resolvedTheme === "dark" ? "light" : "dark")
-              }
+              onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
             >
               {resolvedTheme === "dark" ? <MoonIcon /> : <SunIcon />}
             </Button>
@@ -313,9 +302,7 @@ function HomePage() {
       <main className="mx-auto max-w-5xl space-y-12 px-6 py-8">
         {/* Installation */}
         <section>
-          <h2 className="mb-4 font-semibold text-lg tracking-tight">
-            Installation
-          </h2>
+          <h2 className="mb-4 text-lg font-semibold tracking-tight">Installation</h2>
           <CodeBlockCommand
             __pnpm__="pnpm add react-og-preview"
             __npm__="npm install react-og-preview"
@@ -326,17 +313,13 @@ function HomePage() {
 
         {/* Interactive Demo */}
         <section>
-          <h2 className="mb-6 font-semibold text-lg tracking-tight">
-            Interactive Demo
-          </h2>
+          <h2 className="mb-6 text-lg font-semibold tracking-tight">Interactive Demo</h2>
           <div className="grid gap-8 lg:grid-cols-2">
             {/* Controls */}
             <Card>
               <CardHeader>
                 <CardTitle className="text-base">Configure</CardTitle>
-                <CardDescription>
-                  Adjust the props to see how your link will appear
-                </CardDescription>
+                <CardDescription>Adjust the props to see how your link will appear</CardDescription>
               </CardHeader>
               <CardContent>
                 <FieldGroup>
@@ -358,10 +341,7 @@ function HomePage() {
                           <GlobeIcon className="text-muted-foreground" />
                         </InputGroupAddon>
                       </InputGroup>
-                      <Button
-                        onClick={handleFetchPreview}
-                        disabled={loading || !inputUrl}
-                      >
+                      <Button onClick={handleFetchPreview} disabled={loading || !inputUrl}>
                         {loading ? (
                           <Spinner data-icon="inline-start" />
                         ) : (
@@ -370,9 +350,7 @@ function HomePage() {
                         Fetch
                       </Button>
                     </div>
-                    {error && (
-                      <p className="text-destructive text-xs">{error}</p>
-                    )}
+                    {error && <p className="text-xs text-destructive">{error}</p>}
                   </Field>
 
                   <Separator className="my-1" />
@@ -471,9 +449,7 @@ function HomePage() {
                   <Select
                     items={providers}
                     value={provider}
-                    onValueChange={(v) =>
-                      setProvider(v as SocialPreviewProvider)
-                    }
+                    onValueChange={(v) => setProvider(v as SocialPreviewProvider)}
                   >
                     <SelectTrigger>
                       <ProviderIcon
@@ -490,10 +466,7 @@ function HomePage() {
                         {providers.map((p) => (
                           <SelectItem key={p.value} value={p.value}>
                             <span className="flex items-center gap-2">
-                              <ProviderIcon
-                                provider={p}
-                                className="text-muted-foreground"
-                              />
+                              <ProviderIcon provider={p} className="text-muted-foreground" />
                               <span className="truncate">{p.label}</span>
                             </span>
                           </SelectItem>
@@ -505,9 +478,7 @@ function HomePage() {
                     <Select
                       items={twitterVariants}
                       value={twitterVariant}
-                      onValueChange={(v) =>
-                        setTwitterVariant(v as TwitterVariant)
-                      }
+                      onValueChange={(v) => setTwitterVariant(v as TwitterVariant)}
                     >
                       <SelectTrigger>
                         <ProportionsIcon className="mx-0.5 size-3 text-muted-foreground" />
@@ -528,9 +499,7 @@ function HomePage() {
                     <Select
                       items={mastodonVariants}
                       value={mastodonVariant}
-                      onValueChange={(v) =>
-                        setMastodonVariant(v as MastodonVariant)
-                      }
+                      onValueChange={(v) => setMastodonVariant(v as MastodonVariant)}
                     >
                       <SelectTrigger>
                         <ProportionsIcon className="mx-0.5 size-3 text-muted-foreground" />
@@ -550,14 +519,10 @@ function HomePage() {
                 </div>
                 <div className="mx-auto max-w-[520px]">
                   <SocialPreview
-                    provider={provider}
-                    variant={
-                      provider === "twitter"
-                        ? twitterVariant
-                        : provider === "mastodon"
-                          ? mastodonVariant
-                          : undefined
-                    }
+                    {...providerProps(provider, {
+                      twitter: twitterVariant,
+                      mastodon: mastodonVariant,
+                    })}
                     url={url}
                     title={title}
                     description={description}
@@ -572,25 +537,19 @@ function HomePage() {
 
           {/* All Providers */}
           <div className="mt-12">
-            <h3 className="mb-6 font-medium text-base tracking-tight">
-              All Providers
-            </h3>
+            <h3 className="mb-6 text-base font-medium tracking-tight">All Providers</h3>
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {providers.map((p) => (
                 <div key={p.value} className="space-y-3">
-                  <h4 className="flex items-center gap-2 font-medium text-[13px] text-foreground/90">
+                  <h4 className="flex items-center gap-2 text-[13px] font-medium text-foreground/90">
                     <ProviderIcon provider={p} className="size-3.5" />
                     {p.label}
                   </h4>
                   <SocialPreview
-                    provider={p.value}
-                    variant={
-                      p.value === "twitter"
-                        ? "compact"
-                        : p.value === "mastodon"
-                          ? "compact"
-                          : undefined
-                    }
+                    {...providerProps(p.value, {
+                      twitter: "compact",
+                      mastodon: "compact",
+                    })}
                     url={url}
                     title={title}
                     description={description}
@@ -606,9 +565,7 @@ function HomePage() {
 
         {/* Quick Start */}
         <section>
-          <h2 className="mb-4 font-semibold text-lg tracking-tight">
-            Quick Start
-          </h2>
+          <h2 className="mb-4 text-lg font-semibold tracking-tight">Quick Start</h2>
           <CodeBlock
             code={`import { SocialPreview } from "react-og-preview";
 
@@ -632,11 +589,9 @@ function App() {
       </main>
 
       {/* Footer */}
-      <footer className="border-border/50 border-t">
-        <div className="mx-auto max-w-5xl space-y-2 px-6 py-8 text-center text-muted-foreground text-sm">
-          <p>
-            react-og-preview is not affiliated with any of the platforms listed.
-          </p>
+      <footer className="border-t border-border/50">
+        <div className="mx-auto max-w-5xl space-y-2 px-6 py-8 text-center text-sm text-muted-foreground">
+          <p>react-og-preview is not affiliated with any of the platforms listed.</p>
           <p>
             <a
               href="https://github.com/jakejarvis/react-og-preview/blob/main/LICENSE"

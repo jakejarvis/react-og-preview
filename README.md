@@ -60,21 +60,21 @@ The main component that renders a preview card for the specified social platform
 
 #### Props
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `provider` | `"twitter"` \| `"facebook"` \| `"linkedin"` \| `"slack"` \| `"discord"` | — | **Required.** The social platform to preview. |
-| `url` | `string` | — | **Required.** The canonical URL being previewed. |
-| `title` | `string \| null` | — | **Required.** The page title (`og:title`). |
-| `description` | `string \| null` | — | Optional description text (`og:description`). |
-| `image` | `string \| ImageMetadata \| null` | — | Image URL or metadata object (`og:image`). |
-| `video` | `string \| VideoMetadata \| null` | — | Video URL or metadata object (`og:video`). |
-| `audio` | `string \| AudioMetadata \| null` | — | Audio URL or metadata object (`og:audio`). |
-| `variant` | `"compact"` \| `"large"` | `"large"` | Twitter only. Card style (`summary` vs `summary_large_image`). |
-| `className` | `string` | — | Additional CSS classes for the card container. |
-| `disableLink` | `boolean` | `false` | Renders without an anchor wrapper for non-interactive use. |
-| `ImageComponent` | `React.ComponentType` | — | Custom component for rendering images. |
-| `VideoComponent` | `React.ComponentType` | — | Custom component for rendering videos. |
-| `AudioComponent` | `React.ComponentType` | — | Custom component for rendering audio. |
+| Prop             | Type                                                                    | Default   | Description                                                    |
+| ---------------- | ----------------------------------------------------------------------- | --------- | -------------------------------------------------------------- |
+| `provider`       | `"twitter"` \| `"facebook"` \| `"linkedin"` \| `"slack"` \| `"discord"` | —         | **Required.** The social platform to preview.                  |
+| `url`            | `string`                                                                | —         | **Required.** The canonical URL being previewed.               |
+| `title`          | `string \| null`                                                        | —         | **Required.** The page title (`og:title`).                     |
+| `description`    | `string \| null`                                                        | —         | Optional description text (`og:description`).                  |
+| `image`          | `string \| ImageMetadata \| null`                                       | —         | Image URL or metadata object (`og:image`).                     |
+| `video`          | `string \| VideoMetadata \| null`                                       | —         | Video URL or metadata object (`og:video`).                     |
+| `audio`          | `string \| AudioMetadata \| null`                                       | —         | Audio URL or metadata object (`og:audio`).                     |
+| `variant`        | `"compact"` \| `"large"`                                                | `"large"` | Twitter only. Card style (`summary` vs `summary_large_image`). |
+| `className`      | `string`                                                                | —         | Additional CSS classes for the card container.                 |
+| `disableLink`    | `boolean`                                                               | `false`   | Renders without an anchor wrapper for non-interactive use.     |
+| `ImageComponent` | `React.ComponentType`                                                   | —         | Custom component for rendering images.                         |
+| `VideoComponent` | `React.ComponentType`                                                   | —         | Custom component for rendering videos.                         |
+| `AudioComponent` | `React.ComponentType`                                                   | —         | Custom component for rendering audio.                          |
 
 ### Metadata Types
 
@@ -84,7 +84,7 @@ For structured Open Graph metadata, you can pass objects instead of URL strings:
 interface ImageMetadata {
   url: string;
   secureUrl?: string;
-  type?: string;      // e.g., "image/jpeg"
+  type?: string; // e.g., "image/jpeg"
   width?: number;
   height?: number;
   alt?: string;
@@ -93,7 +93,7 @@ interface ImageMetadata {
 interface VideoMetadata {
   url: string;
   secureUrl?: string;
-  type?: string;      // e.g., "video/mp4"
+  type?: string; // e.g., "video/mp4"
   width?: number;
   height?: number;
 }
@@ -101,7 +101,7 @@ interface VideoMetadata {
 interface AudioMetadata {
   url: string;
   secureUrl?: string;
-  type?: string;      // e.g., "audio/mpeg"
+  type?: string; // e.g., "audio/mpeg"
 }
 ```
 
@@ -139,7 +139,7 @@ import { SocialPreview } from "react-og-preview";
       onError={onError}
     />
   )}
-/>
+/>;
 ```
 
 ### Custom Video Component
@@ -153,12 +153,7 @@ Replace the default [react-player](https://github.com/cookpete/react-player) wit
   title="Video Post"
   video="https://example.com/video.mp4"
   VideoComponent={({ src, poster, controls, className }) => (
-    <video
-      src={src}
-      poster={poster}
-      controls={controls}
-      className={className}
-    />
+    <video src={src} poster={poster} controls={controls} className={className} />
   )}
 />
 ```
@@ -182,19 +177,20 @@ Replace the default [react-player](https://github.com/cookpete/react-player) wit
 For better tree-shaking, import individual provider cards directly:
 
 ```tsx
-import {
-  TwitterCard,
-  FacebookCard,
-  LinkedInCard,
-  SlackCard,
-  DiscordCard,
-} from "react-og-preview";
+import { TwitterCard, FacebookCard, LinkedInCard, SlackCard, DiscordCard } from "react-og-preview";
 
-<TwitterCard
-  url="https://example.com"
-  title="My Tweet"
-  variant="large"
-/>
+<TwitterCard url="https://example.com" title="My Tweet" variant="large" />;
+```
+
+## Development
+
+This monorepo uses [pnpm](https://pnpm.io) workspaces and [Vite+](https://viteplus.dev) (`vp`), which handles installs, builds, linting, formatting and type checking.
+
+```bash
+vp install         # install dependencies
+vp run -r build    # build the package, then the website
+vp run -r --parallel dev  # watch the package and start the website's dev server
+vp check           # format, lint and type check
 ```
 
 ## License

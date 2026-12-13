@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react";
+
 import type { AudioComponentProps, AudioMetadata } from "@/types";
 
 import styles from "./PreviewAudio.module.css";
@@ -11,16 +12,9 @@ interface PreviewAudioProps {
   AudioComponent?: React.ComponentType<AudioComponentProps>;
 }
 
-function DefaultAudio({
-  src,
-  className,
-  controls = true,
-  onError,
-}: AudioComponentProps) {
+function DefaultAudio({ src, className, controls = true, onError }: AudioComponentProps) {
   return (
-    <Suspense
-      fallback={<div className={styles.loading}>Loading player...</div>}
-    >
+    <Suspense fallback={<div className={styles.loading}>Loading player...</div>}>
       <ReactPlayer
         src={src}
         controls={controls}

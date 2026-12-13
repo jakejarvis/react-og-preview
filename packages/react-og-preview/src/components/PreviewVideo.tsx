@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react";
+
 import { PlayIcon } from "@/components/PlayIcon";
 import { PreviewImage } from "@/components/PreviewImage";
 import type {
@@ -32,9 +33,7 @@ function DefaultVideo({
   onError,
 }: VideoComponentProps) {
   return (
-    <Suspense
-      fallback={<div className={styles.loading}>Loading player...</div>}
-    >
+    <Suspense fallback={<div className={styles.loading}>Loading player...</div>}>
       <ReactPlayer
         src={src}
         controls={controls}

@@ -5,11 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 type PackageManager = "pnpm" | "npm" | "yarn" | "bun";
 
@@ -20,12 +16,7 @@ export interface CodeBlockCommandProps {
   __bun__?: string;
 }
 
-export function CodeBlockCommand({
-  __pnpm__,
-  __npm__,
-  __yarn__,
-  __bun__,
-}: CodeBlockCommandProps) {
+export function CodeBlockCommand({ __pnpm__, __npm__, __yarn__, __bun__ }: CodeBlockCommandProps) {
   const [packageManager, setPackageManager] = useState<PackageManager>("pnpm");
   const [hasCopied, setHasCopied] = useState(false);
 
@@ -48,9 +39,7 @@ export function CodeBlockCommand({
   const tabKeys = Object.keys(tabs) as PackageManager[];
 
   // Ensure packageManager is valid for available tabs
-  const activeTab = tabKeys.includes(packageManager)
-    ? packageManager
-    : tabKeys[0];
+  const activeTab = tabKeys.includes(packageManager) ? packageManager : tabKeys[0];
 
   const handleTabChange = useCallback(
     (value: string | number | null) => {
@@ -75,7 +64,7 @@ export function CodeBlockCommand({
   return (
     <div className="relative overflow-hidden rounded-xl border border-border bg-muted/10">
       <Tabs value={activeTab} onValueChange={handleTabChange} className="gap-0">
-        <div className="flex items-center gap-2 border-border/50 border-b bg-muted px-3 py-1">
+        <div className="flex items-center gap-2 border-b border-border/50 bg-muted px-3 py-1">
           <div className="flex size-4 translate-y-[1px] items-center justify-center rounded-[2px] bg-foreground opacity-70">
             <TerminalIcon className="size-3 text-background" />
           </div>
@@ -95,7 +84,7 @@ export function CodeBlockCommand({
           {tabKeys.map((key) => (
             <TabsContent key={key} value={key} className="mt-0 px-4 py-3.5">
               <pre>
-                <code className="font-mono text-foreground text-sm leading-none dark:text-foreground/90">
+                <code className="font-mono text-sm leading-none text-foreground dark:text-foreground/90">
                   {tabs[key]}
                 </code>
               </pre>
@@ -116,15 +105,9 @@ export function CodeBlockCommand({
           }
         >
           <span className="sr-only">Copy</span>
-          {hasCopied ? (
-            <CheckIcon className="size-4" />
-          ) : (
-            <CopyIcon className="size-4" />
-          )}
+          {hasCopied ? <CheckIcon className="size-4" /> : <CopyIcon className="size-4" />}
         </TooltipTrigger>
-        <TooltipContent>
-          {hasCopied ? "Copied" : "Copy to clipboard"}
-        </TooltipContent>
+        <TooltipContent>{hasCopied ? "Copied" : "Copy to clipboard"}</TooltipContent>
       </Tooltip>
     </div>
   );

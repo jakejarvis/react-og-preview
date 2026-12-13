@@ -19,23 +19,20 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: latest
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
+      - name: Setup Vite+ and install dependencies
+        uses: voidzero-dev/setup-vp@v1.21.2
         with:
           node-version: "24"
-          registry-url: "https://registry.npmjs.org"
+          cache: true
 
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
+      - name: Check
+        run: vp check
         working-directory: .
 
       - name: Build package
-        run: bun run build
+        run: vp run build
 
+      # pnpm (not npm) publishes so `catalog:` specifiers are rewritten to real versions.
+      # --no-git-checks: release events check out a detached tag, not a branch.
       - name: Publish to npm
-        run: npm publish --provenance --access public
+        run: vp pm publish --provenance --access public --no-git-checks
